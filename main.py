@@ -1,3 +1,4 @@
+import os
 
 from fastapi import FastAPI
 from schemas import CustomerFeatures, PredictionResponse
@@ -11,7 +12,12 @@ app = FastAPI(
 )
 
 # Connexion au serveur MLflow
-mlflow.set_tracking_uri("http://127.0.0.1:5000")
+tracking_uri = os.getenv(
+    "MLFLOW_TRACKING_URI",
+    "http://127.0.0.1:5000"
+)
+
+mlflow.set_tracking_uri(tracking_uri)
 
 # Chargement du modèle depuis le Registry
 model = mlflow.pyfunc.load_model(
